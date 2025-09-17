@@ -1,0 +1,28 @@
+{
+  "name": "cookies-expressjs",
+  "version": "1.0.0",
+  "description": "This repo contains a simple code that shows how to create and remove a cookie from our api",
+  "main": "index.js",
+  "scripts": {
+    "start": "nodemon index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/irobinda01/cookies-expressJS.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/irobinda01/cookies-expressJS/issues"
+  },
+  "homepage": "https://github.com/irobinda01/cookies-expressJS#readme",
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}
