@@ -8,19 +8,25 @@ const PORT = 3000;
 app.use(cookieParser());
 
 // HTTP Requests
-app.get('/', (req,res)=>{
-  res.cookie('new_cookie', 'express-app')
+app.get('/create_cookie', (req,res)=>{
+  if(req.cookies.username) return res.status(200).json({message:'You are logged in already and so have created a cookie'})
+  res.cookie('username', 'chinonso')
   res.status(201).json({
     message: "Cookies created successfully."
   })
 })
 
 app.get('/info', (req,res)=>{
-  res.status(201).json({ message: 'Hello User!' });
+  if(req.cookies && req.cookies.username === 'chinonso'){
+    res.status(201).json({...req.cookies, message: `Hello ${req.cookies.username}`});
+  }else{
+    res.status(400).json({ message: "Unauthorize. Please login first."})
+  }
 })
 
 app.get('/remove_cookies', (req,res)=>{
-  res.clearCookie('new_cookie');
+  if(!req.cookies.username) return res.status(200).json({message:'You have logged out and so have cleared every cookie. '})
+  res.clearCookie('username');
   res.status(200).json({
     message: "Cookies remove successfully."
   })
